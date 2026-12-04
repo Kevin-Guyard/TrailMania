@@ -1,6 +1,9 @@
+import math
+
 from .. import constraints
 from ..enums import Precipitation, SkyCondition, Terrain
 from ..exceptions import (
+    DomainInvalidDecimalError,
     DomainMissingParameterError,
     DomainOutOfRangeError,
     DomainUnexpectedParameterError,
@@ -195,6 +198,15 @@ class RunningSummary:
                 raise DomainOutOfRangeError(
                     parameter_name="incline_pct",
                     accepted_range=(constraints.INCLINE_PCT_MIN, constraints.INCLINE_PCT_MAX),
+                    value=self._incline_pct
+                )
+            if not (
+                math.isfinite(self._incline_pct)
+                and self._incline_pct == round(self._incline_pct, constraints.INCLINE_PCT_N_DECIMALS)
+            ):
+                raise DomainInvalidDecimalError(
+                    parameter_name="incline_pct",
+                    n_accepted_decimals=constraints.INCLINE_PCT_N_DECIMALS,
                     value=self._incline_pct
                 )
             if self._elevation_gain_m is not None:

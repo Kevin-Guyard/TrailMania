@@ -23,6 +23,7 @@ ELEVATION_M_MAX: Final[int] = 99999
 
 INCLINE_PCT_MIN: Final[float] = 0.0
 INCLINE_PCT_MAX: Final[float] = 45.0
+INCLINE_PCT_N_DECIMALS: Final[int] = 1
 
 RPE_MIN: Final[int] = 0
 RPE_MAX: Final[int] = 10
