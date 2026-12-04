@@ -40,12 +40,27 @@ def create_workout(
     incline_pct: float | None = None,
     elevation_gain_m: int | None = None,
     elevation_loss_m: int | None = None,
+    time_zone_1_s: int | None = None,
+    time_zone_2_s: int | None = None,
+    time_zone_3_s: int | None = None,
+    time_zone_4_s: int | None = None,
+    time_zone_5_s: int | None = None,
     running_segments_data: list[RunningSegmentInput] | None = None,
 ) -> Workout:
 
     if workout_type.is_running:
         if terrain is None:
             raise DomainMissingParameterError(parameter_name="terrain")
+        if time_zone_1_s is None:
+            raise DomainMissingParameterError(parameter_name="time_zone_1_s")
+        if time_zone_2_s is None:
+            raise DomainMissingParameterError(parameter_name="time_zone_2_s")
+        if time_zone_3_s is None:
+            raise DomainMissingParameterError(parameter_name="time_zone_3_s")
+        if time_zone_4_s is None:
+            raise DomainMissingParameterError(parameter_name="time_zone_4_s")
+        if time_zone_5_s is None:
+            raise DomainMissingParameterError(parameter_name="time_zone_5_s")
 
         running_summary: RunningSummary | None = RunningSummary(
             terrain=terrain,
@@ -57,6 +72,11 @@ def create_workout(
             incline_pct=incline_pct,
             elevation_gain_m=elevation_gain_m,
             elevation_loss_m=elevation_loss_m,
+            time_zone_1_s=time_zone_1_s,
+            time_zone_2_s=time_zone_2_s,
+            time_zone_3_s=time_zone_3_s,
+            time_zone_4_s=time_zone_4_s,
+            time_zone_5_s=time_zone_5_s,
         )
         running_segments: list[RunningSegment] | None = (
             [

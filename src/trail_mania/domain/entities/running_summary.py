@@ -20,6 +20,11 @@ class RunningSummary:
         incline_pct: float | None = None,
         elevation_gain_m: int | None = None,
         elevation_loss_m: int | None = None,
+        time_zone_1_s: int,
+        time_zone_2_s: int,
+        time_zone_3_s: int,
+        time_zone_4_s: int,
+        time_zone_5_s: int,
     ) -> None:
         self._terrain: Terrain = terrain
         self._has_hills: bool | None = has_hills
@@ -30,6 +35,11 @@ class RunningSummary:
         self._incline_pct: float | int | None = incline_pct
         self._elevation_gain_m: int |None = elevation_gain_m
         self._elevation_loss_m: int | None = elevation_loss_m
+        self._time_zone_1_s: int = time_zone_1_s
+        self._time_zone_2_s: int = time_zone_2_s
+        self._time_zone_3_s: int = time_zone_3_s
+        self._time_zone_4_s: int = time_zone_4_s
+        self._time_zone_5_s: int = time_zone_5_s
 
         self._validate()
 
@@ -71,6 +81,58 @@ class RunningSummary:
         if self._elevation_loss_m is not None and type(self._elevation_loss_m) is not int:
             raise TypeError(
                 f"elevation_loss_m must be a int or None, got {type(self._elevation_loss_m).__name__}"
+            )
+        if type(self._time_zone_1_s) is not int:
+            raise TypeError(
+                f"time_zone_1_s must be a int, got {type(self._time_zone_1_s).__name__}"
+            )
+        if type(self._time_zone_2_s) is not int:
+            raise TypeError(
+                f"time_zone_2_s must be a int, got {type(self._time_zone_2_s).__name__}"
+            )
+        if type(self._time_zone_3_s) is not int:
+            raise TypeError(
+                f"time_zone_3_s must be a int, got {type(self._time_zone_3_s).__name__}"
+            )
+        if type(self._time_zone_4_s) is not int:
+            raise TypeError(
+                f"time_zone_4_s must be a int, got {type(self._time_zone_4_s).__name__}"
+            )
+        if type(self._time_zone_5_s) is not int:
+            raise TypeError(
+                f"time_zone_5_s must be a int, got {type(self._time_zone_5_s).__name__}"
+            )
+
+        # Check values
+        if not constraints.TIME_HR_ZONES_S_MIN <= self._time_zone_1_s <= constraints.TIME_HR_ZONES_S_MAX:
+            raise DomainOutOfRangeError(
+                parameter_name="time_zone_1_s",
+                accepted_range=(constraints.TIME_HR_ZONES_S_MIN, constraints.TIME_HR_ZONES_S_MAX),
+                value=self._time_zone_1_s
+            )
+        if not constraints.TIME_HR_ZONES_S_MIN <= self._time_zone_2_s <= constraints.TIME_HR_ZONES_S_MAX:
+            raise DomainOutOfRangeError(
+                parameter_name="time_zone_2_s",
+                accepted_range=(constraints.TIME_HR_ZONES_S_MIN, constraints.TIME_HR_ZONES_S_MAX),
+                value=self._time_zone_2_s
+            )
+        if not constraints.TIME_HR_ZONES_S_MIN <= self._time_zone_3_s <= constraints.TIME_HR_ZONES_S_MAX:
+            raise DomainOutOfRangeError(
+                parameter_name="time_zone_3_s",
+                accepted_range=(constraints.TIME_HR_ZONES_S_MIN, constraints.TIME_HR_ZONES_S_MAX),
+                value=self._time_zone_3_s
+            )
+        if not constraints.TIME_HR_ZONES_S_MIN <= self._time_zone_4_s <= constraints.TIME_HR_ZONES_S_MAX:
+            raise DomainOutOfRangeError(
+                parameter_name="time_zone_4_s",
+                accepted_range=(constraints.TIME_HR_ZONES_S_MIN, constraints.TIME_HR_ZONES_S_MAX),
+                value=self._time_zone_4_s
+            )
+        if not constraints.TIME_HR_ZONES_S_MIN <= self._time_zone_5_s <= constraints.TIME_HR_ZONES_S_MAX:
+            raise DomainOutOfRangeError(
+                parameter_name="time_zone_5_s",
+                accepted_range=(constraints.TIME_HR_ZONES_S_MIN, constraints.TIME_HR_ZONES_S_MAX),
+                value=self._time_zone_5_s
             )
 
         # Check values for outdoor terrain
