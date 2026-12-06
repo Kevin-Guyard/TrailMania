@@ -48,7 +48,7 @@ class SqlAlchemyWorkoutRepository:
                     duration_s=running_segment.duration_s,
                     distance_m=running_segment.distance_m,
                     average_hr_bpm=running_segment.average_hr_bpm,
-                    maximum_hr_bpm=running_segment.maximum_hr_bpm
+                    maximum_hr_bpm=running_segment.maximum_hr_bpm,
                 )
                 for i, running_segment in enumerate(workout.running_segments)
             ]
@@ -56,8 +56,5 @@ class SqlAlchemyWorkoutRepository:
         try:
             self._session.add(workout_db_model)
             self._session.flush()
-        except (DataError, IntegrityError, OperationalError) as error:
+        except (DataError, IntegrityError, OperationalError):
             raise PersistenceError("Could not insert the workout aggregate.")
-
-        if workout_db_model.id is None:
-            raise PersistenceError("The inserted workout identity is unavailable after flush.")

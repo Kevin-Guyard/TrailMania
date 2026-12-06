@@ -11,7 +11,7 @@ def main_app(page: ft.Page) -> None:
 
     # Initialize database
     storage_directory: Path = Path(
-        os.environ.get("FLET_APP_STORAGE_DATA") or ".flet/storage/data"
+        os.environ.get("FLET_APP_STORAGE_DATA") or ".flet/storage/data",
     )
     database: Database = Database(storage_directory / "trail_mania.sqlite3")
     database.initialize()

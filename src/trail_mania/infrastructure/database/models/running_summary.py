@@ -1,4 +1,6 @@
 from decimal import Decimal
+from typing import TYPE_CHECKING
+
 from sqlalchemy import (
     Boolean,
     Enum,
@@ -8,10 +10,9 @@ from sqlalchemy import (
     SmallInteger,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from typing import TYPE_CHECKING
 
-from .. import Base
 from ....domain.enums import Precipitation, SkyCondition, Terrain
+from .. import Base
 
 if TYPE_CHECKING:
     from .workout import Workout

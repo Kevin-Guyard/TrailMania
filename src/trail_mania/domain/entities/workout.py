@@ -62,45 +62,55 @@ class Workout:
             return None
         return tuple(self._running_segments)
 
-
     def _validate(self) -> None:
         # Check types
         if self._workout_id is not None and type(self._workout_id) is not int:
             raise TypeError(
-                f"workout_id must be a int or None, got {type(self._workout_id).__name__}"
+                f"workout_id must be a int or None, got {type(self._workout_id).__name__}",
             )
         if not isinstance(self._workout_type, WorkoutType):
             raise TypeError(
-                f"workout_type must be an instance of WorkoutType, got {type(self._workout_type).__name__}"
+                "workout_type must be an instance of WorkoutType, "
+                f"got {type(self._workout_type).__name__}",
             )
         if not isinstance(self._performed_at, datetime):
             raise TypeError(
-                f"performed_at must be a datetime.datetime, got {type(self._performed_at).__name__}"
+                "performed_at must be a datetime.datetime, "
+                f"got {type(self._performed_at).__name__}",
             )
         if type(self._rpe) is not int:
             raise TypeError(
-                f"rpe must be a int, got {type(self._rpe).__name__}"
+                f"rpe must be a int, got {type(self._rpe).__name__}",
             )
         if not isinstance(self._comments, str):
             raise TypeError(
-                f"comments must be a str, got {type(self._comments).__name__}"
+                f"comments must be a str, got {type(self._comments).__name__}",
             )
-        if self._running_summary is not None and not isinstance(self._running_summary, RunningSummary):
+        if (
+            self._running_summary is not None
+            and not isinstance(self._running_summary, RunningSummary)
+        ):
             raise TypeError(
-                f"running_summary must be an instance of RunningSummary or None, got {type(self._running_summary).__name__}"
+                "running_summary must be an instance of RunningSummary or None, "
+                f"got {type(self._running_summary).__name__}",
             )
         if self._running_segments is not None:
             if not isinstance(self._running_segments, list):
                 raise TypeError(
-                    f"running_segments must be a list, got {type(self._running_segments).__name__}"
+                    "running_segments must be a list, "
+                    f"got {type(self._running_segments).__name__}",
                 )
             if not all(
                 isinstance(running_segment, RunningSegment)
                 for running_segment in self._running_segments
             ):
-                types = {type(running_segment).__name__ for running_segment in self._running_segments}
+                types = {
+                    type(running_segment).__name__
+                    for running_segment
+                    in self._running_segments
+                }
                 raise TypeError(
-                    f"running_segments must be a list of instance of RunningSegment, got {types}"
+                    f"running_segments must be a list of instance of RunningSegment, got {types}",
                 )
 
         # Check values

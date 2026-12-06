@@ -54,36 +54,37 @@ class RunningSegment:
     def maximum_hr_bpm(self) -> int | None:
         return self._maximum_hr_bpm
 
-
     def _validate(self) -> None:
         # Check types
         if self._segment_id is not None and type(self._segment_id) is not int:
             raise TypeError(
-                f"segment_id must be a int or None, got {type(self._segment_id).__name__}"
+                f"segment_id must be a int or None, got {type(self._segment_id).__name__}",
             )
         if not isinstance(self._segment_role, SegmentRole):
             raise TypeError(
-                f"segment_role must be an instance of SegmentRole, got {type(self._segment_role).__name__}"
+                "segment_role must be an instance of SegmentRole, "
+                f"got {type(self._segment_role).__name__}",
             )
         if not isinstance(self._movement_type, MovementType):
             raise TypeError(
-                f"movement_type must be an instance of MovementType, got {type(self._movement_type).__name__}"
+                "movement_type must be an instance of MovementType, "
+                f"got {type(self._movement_type).__name__}",
             )
         if type(self._duration_s) is not int:
             raise TypeError(
-                f"duration_s must be a int, got {type(self._duration_s).__name__}"
+                f"duration_s must be a int, got {type(self._duration_s).__name__}",
             )
         if type(self._distance_m) is not int:
             raise TypeError(
-                f"distance_m must be a int, got {type(self._distance_m).__name__}"
+                f"distance_m must be a int, got {type(self._distance_m).__name__}",
             )
         if self._average_hr_bpm is not None and type(self._average_hr_bpm) is not int:
             raise TypeError(
-                f"average_hr_bpm must be a int or None, got {type(self._average_hr_bpm).__name__}"
+                f"average_hr_bpm must be a int or None, got {type(self._average_hr_bpm).__name__}",
             )
         if self._maximum_hr_bpm is not None and type(self._maximum_hr_bpm) is not int:
             raise TypeError(
-                f"maximum_hr_bpm must be a int or None, got {type(self._maximum_hr_bpm).__name__}"
+                f"maximum_hr_bpm must be a int or None, got {type(self._maximum_hr_bpm).__name__}",
             )
 
         # Check values
