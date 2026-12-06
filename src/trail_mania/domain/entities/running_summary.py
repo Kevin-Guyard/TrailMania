@@ -35,7 +35,7 @@ class RunningSummary:
         self._sky_condition: SkyCondition | None = sky_condition
         self._precipitation: Precipitation | None = precipitation
         self._wind_speed_kmh: int | None = wind_speed_kmh
-        self._incline_pct: float | int | None = incline_pct
+        self._incline_pct: float | None = incline_pct
         self._elevation_gain_m: int |None = elevation_gain_m
         self._elevation_loss_m: int | None = elevation_loss_m
         self._time_zone_1_s: int = time_zone_1_s
@@ -45,6 +45,62 @@ class RunningSummary:
         self._time_zone_5_s: int = time_zone_5_s
 
         self._validate()
+
+    @property
+    def terrain(self) -> Terrain:
+        return self._terrain
+
+    @property
+    def has_hills(self) -> bool | None:
+        return self._has_hills
+
+    @property
+    def temperature_c(self) -> int | None:
+        return self._temperature_c
+
+    @property
+    def sky_condition(self) -> SkyCondition | None:
+        return self._sky_condition
+
+    @property
+    def precipitation(self) -> Precipitation | None:
+        return self._precipitation
+
+    @property
+    def wind_speed_kmh(self) -> int | None:
+        return self._wind_speed_kmh
+
+    @property
+    def incline_pct(self) -> float | None:
+        return self._incline_pct
+
+    @property
+    def elevation_gain_m(self) -> int | None:
+        return self._elevation_gain_m
+
+    @property
+    def elevation_loss_m(self) -> int | None:
+        return self._elevation_loss_m
+
+    @property
+    def time_zone_1_s(self) -> int:
+        return self._time_zone_1_s
+
+    @property
+    def time_zone_2_s(self) -> int:
+        return self._time_zone_2_s
+
+    @property
+    def time_zone_3_s(self) -> int:
+        return self._time_zone_3_s
+
+    @property
+    def time_zone_4_s(self) -> int:
+        return self._time_zone_4_s
+
+    @property
+    def time_zone_5_s(self) -> int:
+        return self._time_zone_5_s
 
 
     def _validate(self) -> None:

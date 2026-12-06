@@ -30,10 +30,29 @@ class RunningSegment:
 
         self._validate()
 
-
     @property
     def segment_role(self) -> SegmentRole:
         return self._segment_role
+
+    @property
+    def movement_type(self) -> MovementType:
+        return self._movement_type
+
+    @property
+    def duration_s(self) -> int:
+        return self._duration_s
+
+    @property
+    def distance_m(self) -> int:
+        return self._distance_m
+
+    @property
+    def average_hr_bpm(self) -> int | None:
+        return self._average_hr_bpm
+
+    @property
+    def maximum_hr_bpm(self) -> int | None:
+        return self._maximum_hr_bpm
 
 
     def _validate(self) -> None:

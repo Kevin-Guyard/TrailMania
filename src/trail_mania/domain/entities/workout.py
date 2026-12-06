@@ -36,6 +36,32 @@ class Workout:
 
         self._validate()
 
+    @property
+    def workout_type(self) -> WorkoutType:
+        return self._workout_type
+
+    @property
+    def performed_at(self) -> datetime:
+        return self._performed_at
+
+    @property
+    def rpe(self) -> int:
+        return self._rpe
+
+    @property
+    def comments(self) -> str:
+        return self._comments
+
+    @property
+    def running_summary(self) -> RunningSummary | None:
+        return self._running_summary
+
+    @property
+    def running_segments(self) -> tuple[RunningSegment, ...] | None:
+        if self._running_segments is None:
+            return None
+        return tuple(self._running_segments)
+
 
     def _validate(self) -> None:
         # Check types
