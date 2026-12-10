@@ -25,7 +25,7 @@ class RunningSegmentInput:
     maximum_hr_bpm: int | None = None
 
 
-def create_workout(
+def create_workout_factory(
     *,
     workout_type: WorkoutType,
     performed_at: datetime,
