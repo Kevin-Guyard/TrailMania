@@ -50,7 +50,7 @@ class WorkoutGeneralInput:
     rpe: int
     comments: str
 
-def create_workout_factory(
+def create_workout(
     *,
     workout_general_data: WorkoutGeneralInput,
     running_summary_data: RunningSummaryInput | None = None,
