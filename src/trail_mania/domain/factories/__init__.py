@@ -1,3 +1,13 @@
-from .workout_factory import RunningSegmentInput, create_workout
+from .workout_factory import (
+    RunningSegmentInput,
+    RunningSummaryInput,
+    WorkoutGeneralInput,
+    create_workout,
+)
 
-__all__ = ["RunningSegmentInput", "create_workout"]
+__all__ = [
+    "RunningSegmentInput",
+    "RunningSummaryInput",
+    "WorkoutGeneralInput",
+    "create_workout"
+]
