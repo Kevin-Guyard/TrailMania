@@ -12,7 +12,7 @@ from ..enums import (
     Terrain,
     WorkoutType,
 )
-from ..exceptions import DomainMissingParameterError
+from ..exceptions import DomainMissingParameterError, DomainUnexpectedParameterError
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -27,7 +27,7 @@ class RunningSegmentInput:
 
 @dataclass(frozen=True, kw_only=True)
 class RunningSummaryInput:
-    terrain: Terrain | None = None
+    terrain: Terrain
     has_hills: bool | None = None
     temperature_c: int | None = None
     sky_condition: SkyCondition | None = None
@@ -60,8 +60,6 @@ def create_workout(
     if workout_general_data.workout_type.is_running:
         if running_summary_data is None:
             raise DomainMissingParameterError(parameter_name="running_summary_data")
-        if running_summary_data.terrain is None:
-            raise DomainMissingParameterError(parameter_name="terrain")
         if running_summary_data.time_zone_1_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_1_s")
         if running_summary_data.time_zone_2_s is None:
@@ -105,6 +103,10 @@ def create_workout(
             else None
         )
     else:
+        if running_summary_data is not None:
+            raise DomainUnexpectedParameterError(parameter_name="running_summary_data")
+        if running_segments_data is not None:
+            raise DomainUnexpectedParameterError(parameter_name="running_segments_data")
         running_summary = None
         running_segments = None
 
