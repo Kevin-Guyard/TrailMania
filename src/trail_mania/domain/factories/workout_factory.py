@@ -25,58 +25,69 @@ class RunningSegmentInput:
     maximum_hr_bpm: int | None = None
 
 
+@dataclass(frozen=True, kw_only=True)
+class RunningSummaryInput:
+    terrain: Terrain | None = None
+    has_hills: bool | None = None
+    temperature_c: int | None = None
+    sky_condition: SkyCondition | None = None
+    precipitation: Precipitation | None = None
+    wind_speed_kmh: int | None = None
+    incline_pct: float | None = None
+    elevation_gain_m: int | None = None
+    elevation_loss_m: int | None = None
+    time_zone_1_s: int | None = None
+    time_zone_2_s: int | None = None
+    time_zone_3_s: int | None = None
+    time_zone_4_s: int | None = None
+    time_zone_5_s: int | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class WorkoutGeneralInput:
+    workout_type: WorkoutType
+    performed_at: datetime
+    rpe: int
+    comments: str
+
 def create_workout_factory(
     *,
-    workout_type: WorkoutType,
-    performed_at: datetime,
-    rpe: int,
-    comments: str,
-    terrain: Terrain | None = None,
-    has_hills: bool | None = None,
-    temperature_c: int | None = None,
-    sky_condition: SkyCondition | None = None,
-    precipitation: Precipitation | None = None,
-    wind_speed_kmh: int | None = None,
-    incline_pct: float | None = None,
-    elevation_gain_m: int | None = None,
-    elevation_loss_m: int | None = None,
-    time_zone_1_s: int | None = None,
-    time_zone_2_s: int | None = None,
-    time_zone_3_s: int | None = None,
-    time_zone_4_s: int | None = None,
-    time_zone_5_s: int | None = None,
+    workout_general_data: WorkoutGeneralInput,
+    running_summary_data: RunningSummaryInput | None = None,
     running_segments_data: list[RunningSegmentInput] | None = None,
 ) -> Workout:
 
-    if workout_type.is_running:
-        if terrain is None:
+    if workout_general_data.workout_type.is_running:
+        if running_summary_data is None:
+            raise DomainMissingParameterError(parameter_name="running_summary_data")
+        if running_summary_data.terrain is None:
             raise DomainMissingParameterError(parameter_name="terrain")
-        if time_zone_1_s is None:
+        if running_summary_data.time_zone_1_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_1_s")
-        if time_zone_2_s is None:
+        if running_summary_data.time_zone_2_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_2_s")
-        if time_zone_3_s is None:
+        if running_summary_data.time_zone_3_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_3_s")
-        if time_zone_4_s is None:
+        if running_summary_data.time_zone_4_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_4_s")
-        if time_zone_5_s is None:
+        if running_summary_data.time_zone_5_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_5_s")
 
         running_summary: RunningSummary | None = RunningSummary(
-            terrain=terrain,
-            has_hills=has_hills,
-            temperature_c=temperature_c,
-            sky_condition=sky_condition,
-            precipitation=precipitation,
-            wind_speed_kmh=wind_speed_kmh,
-            incline_pct=incline_pct,
-            elevation_gain_m=elevation_gain_m,
-            elevation_loss_m=elevation_loss_m,
-            time_zone_1_s=time_zone_1_s,
-            time_zone_2_s=time_zone_2_s,
-            time_zone_3_s=time_zone_3_s,
-            time_zone_4_s=time_zone_4_s,
-            time_zone_5_s=time_zone_5_s,
+            terrain=running_summary_data.terrain,
+            has_hills=running_summary_data.has_hills,
+            temperature_c=running_summary_data.temperature_c,
+            sky_condition=running_summary_data.sky_condition,
+            precipitation=running_summary_data.precipitation,
+            wind_speed_kmh=running_summary_data.wind_speed_kmh,
+            incline_pct=running_summary_data.incline_pct,
+            elevation_gain_m=running_summary_data.elevation_gain_m,
+            elevation_loss_m=running_summary_data.elevation_loss_m,
+            time_zone_1_s=running_summary_data.time_zone_1_s,
+            time_zone_2_s=running_summary_data.time_zone_2_s,
+            time_zone_3_s=running_summary_data.time_zone_3_s,
+            time_zone_4_s=running_summary_data.time_zone_4_s,
+            time_zone_5_s=running_summary_data.time_zone_5_s,
         )
         running_segments: list[RunningSegment] | None = (
             [
@@ -98,10 +109,10 @@ def create_workout_factory(
         running_segments = None
 
     workout: Workout = Workout(
-        workout_type=workout_type,
-        performed_at=performed_at,
-        rpe=rpe,
-        comments=comments,
+        workout_type=workout_general_data.workout_type,
+        performed_at=workout_general_data.performed_at,
+        rpe=workout_general_data.rpe,
+        comments=workout_general_data.comments,
         running_summary=running_summary,
         running_segments=running_segments,
     )
