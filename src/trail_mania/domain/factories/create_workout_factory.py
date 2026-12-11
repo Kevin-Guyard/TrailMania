@@ -16,7 +16,7 @@ from ..exceptions import DomainMissingParameterError, DomainUnexpectedParameterE
 
 
 @dataclass(frozen=True, kw_only=True)
-class RunningSegmentInput:
+class CreateRunningSegmentInput:
     segment_role: SegmentRole
     movement_type: MovementType
     duration_s: int
@@ -26,7 +26,7 @@ class RunningSegmentInput:
 
 
 @dataclass(frozen=True, kw_only=True)
-class RunningSummaryInput:
+class CreateRunningSummaryInput:
     terrain: Terrain
     has_hills: bool | None = None
     temperature_c: int | None = None
@@ -44,22 +44,25 @@ class RunningSummaryInput:
 
 
 @dataclass(frozen=True, kw_only=True)
-class WorkoutGeneralInput:
+class CreateWorkoutInput:
     workout_type: WorkoutType
     performed_at: datetime
     rpe: int
     comments: str
+    create_running_summary_input: CreateRunningSummaryInput | None = None
+    create_running_segments_input: list[CreateRunningSegmentInput] | None = None
 
-def create_workout(
+
+def create_workout_factory(
     *,
-    workout_general_data: WorkoutGeneralInput,
-    running_summary_data: RunningSummaryInput | None = None,
-    running_segments_data: list[RunningSegmentInput] | None = None,
+    create_workout_input: CreateWorkoutInput,
 ) -> Workout:
+    running_summary_data: CreateRunningSummaryInput | None = create_workout_input.create_running_summary_input
+    running_segments_data: list[CreateRunningSegmentInput] | None = create_workout_input.create_running_segments_input
 
-    if workout_general_data.workout_type.is_running:
+    if create_workout_input.workout_type.is_running:
         if running_summary_data is None:
-            raise DomainMissingParameterError(parameter_name="running_summary_data")
+            raise DomainMissingParameterError(parameter_name="running_summary")
         if running_summary_data.time_zone_1_s is None:
             raise DomainMissingParameterError(parameter_name="time_zone_1_s")
         if running_summary_data.time_zone_2_s is None:
@@ -104,17 +107,17 @@ def create_workout(
         )
     else:
         if running_summary_data is not None:
-            raise DomainUnexpectedParameterError(parameter_name="running_summary_data")
+            raise DomainUnexpectedParameterError(parameter_name="running_summary")
         if running_segments_data is not None:
-            raise DomainUnexpectedParameterError(parameter_name="running_segments_data")
+            raise DomainUnexpectedParameterError(parameter_name="running_segments")
         running_summary = None
         running_segments = None
 
     workout: Workout = Workout(
-        workout_type=workout_general_data.workout_type,
-        performed_at=workout_general_data.performed_at,
-        rpe=workout_general_data.rpe,
-        comments=workout_general_data.comments,
+        workout_type=create_workout_input.workout_type,
+        performed_at=create_workout_input.performed_at,
+        rpe=create_workout_input.rpe,
+        comments=create_workout_input.comments,
         running_summary=running_summary,
         running_segments=running_segments,
     )
