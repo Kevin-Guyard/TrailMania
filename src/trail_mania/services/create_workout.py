@@ -1,8 +1,8 @@
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import datetime
 
-from ..domain.ports import UnitOfWork
+from ..domain.entities import RunningSegment, RunningSummary, Workout
 from ..domain.enums import (
     MovementType,
     Precipitation,
@@ -11,18 +11,13 @@ from ..domain.enums import (
     Terrain,
     WorkoutType,
 )
-from ..domain.factories.create_workout_factory import (
-    CreateRunningSegmentInput,
-    CreateRunningSummaryInput,
-    CreateWorkoutInput,
-    create_workout_factory,
-)
+from ..domain.ports import UnitOfWork
 
 
 @dataclass(frozen=True, kw_only=True)
-class CreateRunningSegmentRequest:
-    segment_role: SegmentRole
-    movement_type: MovementType
+class CreateRunningSegmentDto:
+    segment_role: str
+    movement_type: str
     duration_s: int
     distance_m: int
     average_hr_bpm: int | None = None
@@ -30,31 +25,29 @@ class CreateRunningSegmentRequest:
 
 
 @dataclass(frozen=True, kw_only=True)
-class CreateRunningSummaryRequest:
-    terrain: Terrain
+class CreateRunningSummaryDto:
+    terrain: str
     has_hills: bool | None = None
     temperature_c: int | None = None
-    sky_condition: SkyCondition | None = None
-    precipitation: Precipitation | None = None
+    sky_condition: str | None = None
+    precipitation: str | None = None
     wind_speed_kmh: int | None = None
     incline_pct: float | None = None
     elevation_gain_m: int | None = None
     elevation_loss_m: int | None = None
-    time_zone_1_s: int | None = None
-    time_zone_2_s: int | None = None
-    time_zone_3_s: int | None = None
-    time_zone_4_s: int | None = None
-    time_zone_5_s: int | None = None
+    time_zone_1_s: int
+    time_zone_2_s: int
+    time_zone_3_s: int
+    time_zone_4_s: int
+    time_zone_5_s: int
 
 
 @dataclass(frozen=True, kw_only=True)
-class CreateWorkoutRequest:
-    workout_type: WorkoutType
+class CreateWorkoutGeneralInfoDto:
+    workout_type: str
     performed_at: datetime
     rpe: int
     comments: str
-    create_running_summary_request: CreateRunningSummaryRequest | None = None
-    create_running_segment_requests: list[CreateRunningSegmentRequest] | None = None
 
 
 class CreateWorkout:
@@ -66,36 +59,60 @@ class CreateWorkout:
     def execute(
         self,
         *,
-        create_workout_request: CreateWorkoutRequest,
+        create_workout_general_info_dto: CreateWorkoutGeneralInfoDto,
+        create_running_summary_dto: CreateRunningSummaryDto | None = None,
+        create_running_segment_dtos: list[CreateRunningSegmentDto] | None = None,
     ) -> None:
-
-        create_running_summary_request: CreateRunningSummaryRequest | None = create_workout_request.create_running_summary_request
-        create_running_segment_requests: list[CreateRunningSegmentRequest] | None = create_workout_request.create_running_segment_requests
-
-        running_summary_input: CreateRunningSummaryInput | None = (
-            CreateRunningSummaryInput(**asdict(create_running_summary_request))
-            if create_running_summary_request is not None
+        running_summary: RunningSummary | None = (
+            RunningSummary(
+                terrain=Terrain(create_running_summary_dto.terrain),
+                has_hills=create_running_summary_dto.has_hills,
+                temperature_c=create_running_summary_dto.temperature_c,
+                sky_condition=(
+                    SkyCondition(create_running_summary_dto.sky_condition)
+                    if create_running_summary_dto.sky_condition is not None
+                    else None
+                ),
+                precipitation=(
+                    Precipitation(create_running_summary_dto.precipitation)
+                    if create_running_summary_dto.precipitation is not None
+                    else None
+                ),
+                wind_speed_kmh=create_running_summary_dto.wind_speed_kmh,
+                incline_pct=create_running_summary_dto.incline_pct,
+                elevation_gain_m=create_running_summary_dto.elevation_gain_m,
+                elevation_loss_m=create_running_summary_dto.elevation_loss_m,
+                time_zone_1_s=create_running_summary_dto.time_zone_1_s,
+                time_zone_2_s=create_running_summary_dto.time_zone_2_s,
+                time_zone_3_s=create_running_summary_dto.time_zone_3_s,
+                time_zone_4_s=create_running_summary_dto.time_zone_4_s,
+                time_zone_5_s=create_running_summary_dto.time_zone_5_s,
+            )
+            if create_running_summary_dto is not None
             else None
         )
-        running_segments_input: list[CreateRunningSegmentInput] | None = (
+        running_segments: list[RunningSegment] | None = (
             [
-                CreateRunningSegmentInput(**asdict(create_running_segment_request))
-                for create_running_segment_request in create_running_segment_requests
+                RunningSegment(
+                    segment_role=SegmentRole(create_running_segment_dto.segment_role),
+                    movement_type=MovementType(create_running_segment_dto.movement_type),
+                    duration_s=create_running_segment_dto.duration_s,
+                    distance_m=create_running_segment_dto.distance_m,
+                    average_hr_bpm=create_running_segment_dto.average_hr_bpm,
+                    maximum_hr_bpm=create_running_segment_dto.maximum_hr_bpm,
+                )
+                for create_running_segment_dto in create_running_segment_dtos
             ]
-            if create_running_segment_requests is not None
+            if create_running_segment_dtos is not None
             else None
         )
-        create_workout_input: CreateWorkoutInput = CreateWorkoutInput(
-            workout_type=create_workout_request.workout_type,
-            performed_at=create_workout_request.performed_at,
-            rpe=create_workout_request.rpe,
-            comments=create_workout_request.comments,
-            create_running_summary_input=running_summary_input,
-            create_running_segments_input=running_segments_input,
-        )
-
-        workout = create_workout_factory(
-            create_workout_input=create_workout_input,
+        workout: Workout = Workout(
+            workout_type=WorkoutType(create_workout_general_info_dto.workout_type),
+            performed_at=create_workout_general_info_dto.performed_at,
+            rpe=create_workout_general_info_dto.rpe,
+            comments=create_workout_general_info_dto.comments,
+            running_summary=running_summary,
+            running_segments=running_segments,
         )
 
         unit_of_work: UnitOfWork

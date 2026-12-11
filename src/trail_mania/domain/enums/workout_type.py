@@ -1,4 +1,7 @@
 from enum import StrEnum
+from typing import Never
+
+from ..exceptions import DomainInvalidEnumConversionError
 
 
 class WorkoutType(StrEnum):
@@ -8,6 +11,10 @@ class WorkoutType(StrEnum):
     THRESHOLD = "threshold"
     VO2MAX = "vo2max"
     LEG_STRENGTH = "leg strength"
+
+    @classmethod
+    def _missing_(cls, value: object) -> Never:
+        raise DomainInvalidEnumConversionError("WorkoutType", value)
 
     @property
     def is_running(self) -> bool:

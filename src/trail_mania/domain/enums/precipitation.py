@@ -1,4 +1,7 @@
 from enum import StrEnum
+from typing import Never
+
+from ..exceptions import DomainInvalidEnumConversionError
 
 
 class Precipitation(StrEnum):
@@ -9,3 +12,7 @@ class Precipitation(StrEnum):
     HEAVY_RAIN = "heavy rain"
     RAIN_AND_SNOW = "rain and snow"
     SNOW = "snow"
+
+    @classmethod
+    def _missing_(cls, value: object) -> Never:
+        raise DomainInvalidEnumConversionError("Precipitation", value)

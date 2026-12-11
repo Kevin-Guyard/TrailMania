@@ -1,4 +1,7 @@
 from enum import StrEnum
+from typing import Never
+
+from ..exceptions import DomainInvalidEnumConversionError
 
 
 class Terrain(StrEnum):
@@ -6,6 +9,10 @@ class Terrain(StrEnum):
     RUNNABLE_TRAIL = "runnable trail"
     TECHNICAL_TRAIL = "technical trail"
     TREADMILL = "treadmill"
+
+    @classmethod
+    def _missing_(cls, value: object) -> Never:
+        raise DomainInvalidEnumConversionError("Terrain", value)
 
     @property
     def is_outdoor(self) -> bool:

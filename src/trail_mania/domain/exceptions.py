@@ -1,3 +1,10 @@
+class DomainInvalidEnumConversionError(Exception):
+    def __init__(self, enum_name: str, value: object) -> None:
+        super().__init__(enum_name, value)
+        self.enum_name: str = enum_name
+        self.value: object = value
+
+
 class DomainMissingParameterError(Exception):
     def __init__(self, parameter_name: str) -> None:
         super().__init__(parameter_name)
