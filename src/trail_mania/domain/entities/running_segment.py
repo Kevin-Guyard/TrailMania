@@ -3,6 +3,7 @@ from ..enums import MovementType, SegmentRole
 from ..exceptions import (
     DomainInvalidHrOrderError,
     DomainMissingParameterError,
+    DomainNotPersistedError,
     DomainOutOfRangeError,
     DomainUnexpectedParameterError,
 )
@@ -29,6 +30,12 @@ class RunningSegment:
         self._maximum_hr_bpm: int | None = maximum_hr_bpm
 
         self._validate()
+
+    @property
+    def segment_id(self) -> int:
+        if self._segment_id is None:
+            raise DomainNotPersistedError(parameter_name="segment_id")
+        return self._segment_id
 
     @property
     def segment_role(self) -> SegmentRole:

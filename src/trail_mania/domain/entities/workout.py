@@ -7,6 +7,7 @@ from ..exceptions import (
     DomainMissingParameterError,
     DomainNoEffortSegmentProvidedError,
     DomainNonNaiveDatetimeError,
+    DomainNotPersistedError,
     DomainOutOfRangeError,
     DomainUnexpectedParameterError,
 )
@@ -35,6 +36,12 @@ class Workout:
         self._running_segments: list[RunningSegment] | None = running_segments
 
         self._validate()
+
+    @property
+    def workout_id(self) -> int:
+        if self._workout_id is None:
+            raise DomainNotPersistedError(parameter_name="workout_id")
+        return self._workout_id
 
     @property
     def workout_type(self) -> WorkoutType:

@@ -1,3 +1,9 @@
+class DomainNotPersistedError(Exception):
+    def __init__(self, parameter_name: str) -> None:
+        super().__init__(parameter_name)
+        self.parameter_name: str = parameter_name
+
+
 class DomainInvalidEnumConversionError(Exception):
     def __init__(self, enum_name: str, value: object) -> None:
         super().__init__(enum_name, value)
