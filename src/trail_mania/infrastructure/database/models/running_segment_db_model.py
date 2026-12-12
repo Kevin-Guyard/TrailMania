@@ -12,10 +12,10 @@ from ....domain.enums import MovementType, SegmentRole
 from .. import Base
 
 if TYPE_CHECKING:
-    from .workout import Workout
+    from .workout_db_model import WorkoutDbModel
 
 
-class RunningSegment(Base):
+class RunningSegmentDbModel(Base):
     __tablename__ = "running_segment"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
@@ -38,4 +38,4 @@ class RunningSegment(Base):
     average_hr_bpm: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
     maximum_hr_bpm: Mapped[int | None] = mapped_column(SmallInteger, nullable=True)
 
-    workout: Mapped[Workout] = relationship(back_populates="running_segments")
+    workout: Mapped[WorkoutDbModel] = relationship(back_populates="running_segments")

@@ -15,10 +15,10 @@ from ....domain.enums import Precipitation, SkyCondition, Terrain
 from .. import Base
 
 if TYPE_CHECKING:
-    from .workout import Workout
+    from .workout_db_model import WorkoutDbModel
 
 
-class RunningSummary(Base):
+class RunningSummaryDbModel(Base):
     __tablename__: str = "running_summary"
 
     workout_id: Mapped[int] = mapped_column(
@@ -51,4 +51,4 @@ class RunningSummary(Base):
     time_zone_4_s: Mapped[int] = mapped_column(Integer, nullable=False)
     time_zone_5_s: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    workout: Mapped[Workout] = relationship(back_populates="running_summary")
+    workout: Mapped[WorkoutDbModel] = relationship(back_populates="running_summary")

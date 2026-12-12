@@ -8,11 +8,11 @@ from ....domain.enums import WorkoutType
 from .. import Base
 
 if TYPE_CHECKING:
-    from .running_segment import RunningSegment
-    from .running_summary import RunningSummary
+    from .running_segment_db_model import RunningSegmentDbModel
+    from .running_summary_db_model import RunningSummaryDbModel
 
 
-class Workout(Base):
+class WorkoutDbModel(Base):
     __tablename__: str = "workout"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
@@ -24,15 +24,15 @@ class Workout(Base):
     rpe: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     comments: Mapped[str] = mapped_column(Text, nullable=False)
 
-    running_summary: Mapped[RunningSummary | None] = relationship(
+    running_summary: Mapped[RunningSummaryDbModel | None] = relationship(
         back_populates="workout",
         uselist=False,
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
-    running_segments: Mapped[list[RunningSegment]] = relationship(
+    running_segments: Mapped[list[RunningSegmentDbModel]] = relationship(
         back_populates="workout",
-        order_by="RunningSegment.position",
+        order_by="RunningSegmentDbModel.position",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )

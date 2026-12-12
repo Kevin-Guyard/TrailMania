@@ -5,9 +5,7 @@ from sqlalchemy.orm import Session
 
 from ...domain.entities import Workout
 from ..exceptions import PersistenceError
-from .models import RunningSegment as RunningSegmentDbModel
-from .models import RunningSummary as RunningSummaryDbModel
-from .models import Workout as WorkoutDbModel
+from .models import RunningSegmentDbModel, RunningSummaryDbModel, WorkoutDbModel
 
 
 class SqlAlchemyWorkoutRepository:
