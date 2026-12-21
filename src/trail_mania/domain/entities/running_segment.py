@@ -31,6 +31,23 @@ class RunningSegment:
 
         self._validate()
 
+    def update(
+        self,
+        *,
+        movement_type: MovementType,
+        duration_s: int,
+        distance_m: int,
+        average_hr_bpm: int | None = None,
+        maximum_hr_bpm: int | None = None,
+    ) -> None:
+        self._movement_type: MovementType = movement_type
+        self._duration_s: int = duration_s
+        self._distance_m: int = distance_m
+        self._average_hr_bpm: int | None = average_hr_bpm
+        self._maximum_hr_bpm: int | None = maximum_hr_bpm
+
+        self._validate()
+
     @property
     def segment_id(self) -> int:
         if self._segment_id is None:

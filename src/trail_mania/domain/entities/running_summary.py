@@ -102,6 +102,39 @@ class RunningSummary:
     def time_zone_5_s(self) -> int:
         return self._time_zone_5_s
 
+    def update(
+        self,
+        *,
+        has_hills: bool | None,
+        temperature_c: int | None,
+        sky_condition: SkyCondition | None,
+        precipitation: Precipitation | None,
+        wind_speed_kmh: int | None,
+        incline_pct: float | None,
+        elevation_gain_m: int | None,
+        elevation_loss_m: int | None,
+        time_zone_1_s: int,
+        time_zone_2_s: int,
+        time_zone_3_s: int,
+        time_zone_4_s: int,
+        time_zone_5_s: int,
+    ) -> None:
+        self._has_hills: bool | None = has_hills
+        self._temperature_c: int | None = temperature_c
+        self._sky_condition: SkyCondition | None = sky_condition
+        self._precipitation: Precipitation | None = precipitation
+        self._wind_speed_kmh: int | None = wind_speed_kmh
+        self._incline_pct: float | None = incline_pct
+        self._elevation_gain_m: int | None = elevation_gain_m
+        self._elevation_loss_m: int | None = elevation_loss_m
+        self._time_zone_1_s: int = time_zone_1_s
+        self._time_zone_2_s: int = time_zone_2_s
+        self._time_zone_3_s: int = time_zone_3_s
+        self._time_zone_4_s: int = time_zone_4_s
+        self._time_zone_5_s: int = time_zone_5_s
+
+        self._validate()
+
     def _validate(self) -> None:
         # Check types
         if not isinstance(self._terrain, Terrain):

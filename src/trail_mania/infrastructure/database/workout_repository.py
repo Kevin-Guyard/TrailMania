@@ -1,3 +1,4 @@
+from decimal import Decimal
 from sqlalchemy.exc import DataError, IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 
@@ -126,3 +127,81 @@ class SqlAlchemyWorkoutRepository:
         )
 
         return workout
+
+    def save(self, workout: Workout) -> None:
+        try:
+            workout_row: WorkoutDbModel | None = self._session.get(
+                WorkoutDbModel,
+                workout.workout_id,
+            )
+
+            if workout_row is None:
+                raise PersistenceError(
+                    f"Workout {workout.workout_id} no longer exists."
+                )
+
+            workout_row.performed_at = workout.performed_at
+            workout_row.rpe = workout.rpe
+            workout_row.comments = workout.comments
+
+            running_summary = workout.running_summary
+
+            if running_summary is not None:
+
+                running_summary_row = workout_row.running_summary
+
+                if running_summary_row is None:
+                    raise PersistenceError(
+                        f"Running summary missing for workout {workout.workout_id}."
+                    )
+
+                running_summary_row.has_hills = running_summary.has_hills
+                running_summary_row.temperature_c = running_summary.temperature_c
+                running_summary_row.sky_condition = running_summary.sky_condition
+                running_summary_row.precipitation = running_summary.precipitation
+                running_summary_row.wind_speed_kmh = running_summary.wind_speed_kmh
+                running_summary_row.incline_pct = (
+                    Decimal(str(running_summary.incline_pct))
+                    if running_summary.incline_pct is not None
+                    else None
+                )
+                running_summary_row.elevation_gain_m = running_summary.elevation_gain_m
+                running_summary_row.elevation_loss_m = running_summary.elevation_loss_m
+                running_summary_row.time_zone_1_s = running_summary.time_zone_1_s
+                running_summary_row.time_zone_2_s = running_summary.time_zone_2_s
+                running_summary_row.time_zone_3_s = running_summary.time_zone_3_s
+                running_summary_row.time_zone_4_s = running_summary.time_zone_4_s
+                running_summary_row.time_zone_5_s = running_summary.time_zone_5_s
+
+            running_segments = workout.running_segments
+
+            if running_segments is not None:
+                for segment in running_segments:
+                    segment_row: RunningSegmentDbModel | None = self._session.get(
+                        RunningSegmentDbModel,
+                        segment.segment_id,
+                    )
+
+                    if segment_row is None:
+                        raise PersistenceError(
+                            f"Running segment {segment.segment_id} no longer exists."
+                        )
+
+                    if segment_row.workout_id != workout.workout_id:
+                        raise PersistenceError(
+                            f"Running segment {segment.segment_id} does not belong "
+                            f"to workout {workout.workout_id}."
+                        )
+
+                    segment_row.movement_type = segment.movement_type
+                    segment_row.duration_s = segment.duration_s
+                    segment_row.distance_m = segment.distance_m
+                    segment_row.average_hr_bpm = segment.average_hr_bpm
+                    segment_row.maximum_hr_bpm = segment.maximum_hr_bpm
+
+            self._session.flush()
+
+        except (DataError, IntegrityError, OperationalError) as error:
+            raise PersistenceError(
+                "Could not update the workout aggregate."
+            ) from error

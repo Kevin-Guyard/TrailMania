@@ -69,6 +69,29 @@ class Workout:
             return None
         return tuple(self._running_segments)
 
+    def get_running_segment(self, running_segment_id: int) -> RunningSegment | None:
+        if self._running_segments is None:
+            return None
+
+        for segment in self._running_segments:
+            if segment.segment_id == running_segment_id:
+                return segment
+
+        return None
+
+    def update(
+        self,
+        *,
+        performed_at: datetime,
+        rpe: int,
+        comments: str
+    ) -> None:
+        self._performed_at: datetime = performed_at
+        self._rpe: int = rpe
+        self._comments: str = comments
+
+        self._validate()
+
     def _validate(self) -> None:
         # Check types
         if self._workout_id is not None and type(self._workout_id) is not int:

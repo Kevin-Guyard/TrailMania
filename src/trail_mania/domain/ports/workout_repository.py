@@ -9,3 +9,6 @@ class WorkoutRepository(Protocol):
 
     def get(self, workout_id: int) -> Workout | None:
         ...
+
+    def save(self, workout: Workout) -> None:
+        ...
